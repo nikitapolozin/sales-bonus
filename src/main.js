@@ -84,13 +84,13 @@ function analyzeSalesData(data, options) {
         const seller = sellerIndex[record.seller_id];
 
         seller.sales_count += 1;
-        seller.revenue += record.total_amount;
 
         record.items.forEach(item => {
             const product = productIndex[item.sku];
             const cost = product.purchase_price * item.quantity;
             const revenue = calculateRevenue(item, product);
 
+            seller.revenue += revenue;
             seller.profit += revenue - cost;
 
             // Учет количества проданных товаров
